@@ -7,7 +7,7 @@
   <meta name="description" content="Baki reconciles courier COD settlement statements against your orders and bank credits — explaining every variance, drafting dispute letters, and tracking cash from the doorstep to the bank. A product of Hira Laxmi Enterprises, Nepal.">
   <meta name="theme-color" content="#f4efe4">
   <meta name="color-scheme" content="light">
-  <link rel="canonical" href="https://hlenterprises.com.np/baki/">
+  <link rel="canonical" href="https://baki.hlenterprises.com.np/">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
   <!-- Open Graph / Twitter -->
@@ -15,8 +15,8 @@
   <meta property="og:site_name" content="Baki">
   <meta property="og:title" content="Baki — Every COD rupee, accounted for.">
   <meta property="og:description" content="COD reconciliation for Nepali e-commerce. Match courier statements to orders and bank credits, explain every variance, and flag shortfalls before they become write-offs. Try the illustrative live demo.">
-  <meta property="og:url" content="https://hlenterprises.com.np/baki/">
-  <meta property="og:image" content="https://hlenterprises.com.np/baki/assets/og.png">
+  <meta property="og:url" content="https://baki.hlenterprises.com.np/">
+  <meta property="og:image" content="https://baki.hlenterprises.com.np/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Baki — Every COD rupee, accounted for. बाँकी — what remains, balance due. A Hira Laxmi Enterprises product.">
@@ -24,7 +24,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Baki — Every COD rupee, accounted for.">
   <meta name="twitter:description" content="COD reconciliation for Nepali e-commerce. Every variance explained, every batch matched to the bank. A product of Hira Laxmi Enterprises.">
-  <meta name="twitter:image" content="https://hlenterprises.com.np/baki/assets/og.png">
+  <meta name="twitter:image" content="https://baki.hlenterprises.com.np/assets/og.png">
   <meta name="twitter:image:alt" content="Baki — Every COD rupee, accounted for.">
 
   <!-- Fonts -->
@@ -51,14 +51,14 @@
       },
       {
         "@type": "SoftwareApplication",
-        "@id": "https://hlenterprises.com.np/baki/#software",
+        "@id": "https://baki.hlenterprises.com.np/#software",
         "name": "Baki",
         "alternateName": "बाँकी",
         "applicationCategory": "BusinessApplication",
         "applicationSubCategory": "Cash-on-delivery reconciliation",
         "operatingSystem": "Web",
-        "url": "https://hlenterprises.com.np/baki/",
-        "description": "COD reconciliation for Nepali e-commerce: computes expected net cash per consignment from per-courier rate cards, matches settlement batches to bank credits (including lump-sum subset matching), explains every variance, tracks the cash custody chain, and drafts dispute letters. AI briefing and drafting run on a local model with deterministic fallback.",
+        "url": "https://baki.hlenterprises.com.np/",
+        "description": "COD reconciliation for Nepali e-commerce: computes expected net cash per consignment from per-courier rate cards, matches settlement batches to bank credits (including lump-sum subset matching), explains every variance, tracks the cash custody chain, and drafts dispute letters. Optional AI drafting (local Ollama or hosted Gemini) covers dispute letters and the weekly briefing, with deterministic template fallback.",
         "inLanguage": "en",
         "publisher": { "@id": "https://hlenterprises.com.np/#organization" },
         "featureList": [
@@ -66,13 +66,13 @@
           "Per-courier rate-card engine with COD floors and return fees",
           "Settlement batch to bank credit matching, including lump-sum subset matching",
           "Cash custody chain with dwell times and aging flags",
-          "Per-waybill dispute letters and local AI briefing via Ollama",
+          "Per-waybill dispute letters and a weekly briefing drafted by a configured AI model (local Ollama or Gemini), with deterministic template fallback",
           "Courier scorecard"
         ]
       },
       {
         "@type": "FAQPage",
-        "@id": "https://hlenterprises.com.np/baki/#faq",
+        "@id": "https://baki.hlenterprises.com.np/#faq",
         "mainEntity": [
           {
             "@type": "Question",
@@ -97,7 +97,7 @@
           {
             "@type": "Question",
             "name": "Where does the AI run?",
-            "acceptedAnswer": { "@type": "Answer", "text": "On your machine. The briefing and dispute-drafting features use a local model through Ollama, with a deterministic fallback if no model is available, so your settlement data does not leave your computer. A hosted model such as Gemini is an optional future add-on, never a requirement." }
+            "acceptedAnswer": { "@type": "Answer", "text": "AI drafting for dispute letters and the weekly briefing runs on a model provider you configure — a local model through Ollama, or a hosted model such as Gemini. If no model is available or its output fails checks, deterministic templates take over. All reconciliation maths is rule-based and never depends on a model." }
           },
           {
             "@type": "Question",
@@ -627,17 +627,17 @@
           </article>
 
           <article class="bcard" data-reveal>
-            <span class="bcard__k">05 · Local AI</span>
-            <h3>AI that stays on your machine.</h3>
-            <p>The weekly briefing and dispute drafts run on a local model through Ollama. No model? A deterministic template takes over. Nothing leaves your machine.</p>
+            <span class="bcard__k">05 · AI drafting</span>
+            <h3>AI drafting, with a template fallback.</h3>
+            <p>Dispute letters and the weekly briefing can be drafted by a configured model — local through Ollama, or hosted through Gemini. Every figure is computed by the reconciliation engine; templates take over when no model is available.</p>
             <div class="bcard__vis bai">
               <div class="bai__box">
-                <span class="mono-label">Your machine</span>
+                <span class="mono-label">Configured provider</span>
                 <div class="bai__flow">
-                  <span class="chip-mini">settlement files</span><span aria-hidden="true">→</span><span class="chip-mini">Ollama · local model</span><span aria-hidden="true">→</span><span class="chip-mini chip-mini--ok">briefing + drafts</span>
+                  <span class="chip-mini">settlement files</span><span aria-hidden="true">→</span><span class="chip-mini">model · Ollama or Gemini</span><span aria-hidden="true">→</span><span class="chip-mini chip-mini--ok">briefing + drafts</span>
                 </div>
               </div>
-              <p class="bai__fallback"><i class="dot dot--ok" aria-hidden="true"></i>Deterministic fallback built in · hosted models optional, never required</p>
+              <p class="bai__fallback"><i class="dot dot--ok" aria-hidden="true"></i>Deterministic fallback built in · figures never generated by the model</p>
             </div>
           </article>
 
@@ -749,7 +749,7 @@
               <span class="faq-item__ico" aria-hidden="true"></span>
             </summary>
             <div class="faq-item__a">
-              <p>On your machine. The weekly briefing and dispute-drafting features use a local model through Ollama, with a deterministic template fallback if no model is available — so your settlement data doesn't leave your computer. A hosted model such as Gemini is an optional future add-on, never a requirement.</p>
+              <p>AI drafting for dispute letters and the weekly briefing runs on a model provider you configure — a local model through Ollama, or a hosted model such as Gemini. If no model is available or its output fails checks, deterministic templates take over. All reconciliation maths is rule-based and never depends on a model.</p>
             </div>
           </details>
 

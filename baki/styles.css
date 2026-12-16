@@ -680,9 +680,9 @@ section[id] { scroll-margin-top: 92px; }
     padding: 10px; border-radius: 22px; border: 1px solid var(--line-2); background-color: var(--paper); background-image: var(--grain);
     box-shadow: 0 30px 60px -26px rgba(23, 20, 15, .5); opacity: 0; visibility: hidden;
     transform: translateY(-8px) scale(.99); transform-origin: top center;
-    transition: opacity .22s var(--ease), transform .22s var(--ease), visibility .22s;
+    transition: opacity .22s var(--ease), transform .22s var(--ease), visibility 0s linear .22s;
   }
-  .nav.is-open { opacity: 1; visibility: visible; transform: none; }
+  .nav.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity .22s var(--ease), transform .22s var(--ease), visibility 0s; }
   .nav > a:not(.nav__cta) { display: flex; align-items: center; justify-content: space-between; padding: 13px 14px; border-radius: 12px; font-size: 1rem; font-weight: 700; color: var(--ink); border-bottom: 1px solid var(--line); }
   .nav > a:not(.nav__cta):last-of-type { border-bottom: 0; }
   .nav > a:not(.nav__cta)[aria-current]::after { display: none; }

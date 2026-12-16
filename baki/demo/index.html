@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Baki — COD Reconciliation Dashboard (Illustrative Demo)</title>
-  <meta name="description" content="Baki reconciles Nepali courier COD settlements against orders: every variance explained, settlement batches matched to bank credits, and the cash custody chain tracked from doorstep to bank. Illustrative demo." />
+  <title>Baki — COD Reconciliation Dashboard</title>
+  <meta name="description" content="Baki reconciles Nepali courier COD settlements against orders: expected cash from rate cards, variance explanations, batch-to-bank matching, custody chain, and recurring patterns." />
   <meta name="robots" content="noindex,follow" />
   <meta name="theme-color" content="#f4efe5" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -49,10 +49,6 @@
     </nav>
 
     <div class="side-foot">
-      <div class="side-card">
-        <span class="pill pill-demo">Illustrative data</span>
-        <p>Synthetic settlement files modelled on Nepali courier COD practices. Not real merchant data.</p>
-      </div>
       <a class="side-link" href="../">← Back to site</a>
       <a class="side-link" href="https://hlenterprises.com.np" target="_blank" rel="noopener">Hira Laxmi Enterprises ↗</a>
     </div>
@@ -66,7 +62,6 @@
           <span class="brand-mark" aria-hidden="true">बाँ</span>
           <span class="brand-text"><strong>Baki</strong><small>by Hira Laxmi Enterprises</small></span>
         </a>
-        <span class="pill pill-demo">Illustrative data</span>
       </div>
       <nav class="mobile-tabs" aria-label="Dashboard sections">
         <button class="m-tab" type="button" data-nav="overview">Overview</button>
@@ -79,36 +74,34 @@
     <header class="topbar">
       <div class="topbar-title">
         <span class="crumb">Baki /</span>
-        <h1 id="pageTitle">Overview</h1>
+        <h1 id="pageTitle">Summary</h1>
       </div>
       <div class="topbar-actions">
-        <span class="period" id="periodText"></span>
-        <button class="btn btn-ghost" id="briefingBtn" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="M19 16l.6 1.8 1.8.6-1.8.6L19 21l-.6-1.8-1.8-.6 1.8-.6L19 16Z"/></svg>
-          AI briefing
-        </button>
+        <button class="btn btn-ghost" id="briefingBtn" type="button">Weekly briefing</button>
       </div>
     </header>
 
+    <p class="sample-line" id="sampleLine">Sample data: 420 consignments, 3 couriers, Aug–Dec 2026. Not real merchant data.</p>
+
     <main id="main" tabindex="-1">
-      <section class="view" id="view-overview" data-view="overview" aria-label="Overview"></section>
-      <section class="view" id="view-variances" data-view="variances" aria-label="Variances"></section>
-      <section class="view" id="view-batches" data-view="batches" aria-label="Batches and bank"></section>
-      <section class="view" id="view-insights" data-view="insights" aria-label="Insights"></section>
+      <section class="view" id="view-overview" data-view="overview" aria-label="Summary"></section>
+      <section class="view" id="view-variances" data-view="variances" aria-label="Consignment detail"></section>
+      <section class="view" id="view-batches" data-view="batches" aria-label="Batch to bank matching"></section>
+      <section class="view" id="view-insights" data-view="insights" aria-label="Recurring patterns"></section>
     </main>
 
     <footer class="dash-footer">
-      <span>Illustrative demo — synthetic data modelled on Nepali courier COD practices. Rate cards and figures are illustrative, not real merchant data.</span>
+      <span>Baki · Hira Laxmi Enterprises · Nepal</span>
       <span class="dash-footer-links">
         <a href="../">Landing page</a>
-        <a href="https://hlenterprises.com.np" target="_blank" rel="noopener">Hira Laxmi Enterprises ↗</a>
+        <a href="https://hlenterprises.com.np" target="_blank" rel="noopener">hlenterprises.com.np ↗</a>
       </span>
     </footer>
   </div>
 
-  <!-- Drawer -->
+  <!-- Slide-over drawer -->
   <div class="overlay" id="drawerOverlay" hidden></div>
-  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Consignment details" aria-hidden="true"></aside>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Details" aria-hidden="true"></aside>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
