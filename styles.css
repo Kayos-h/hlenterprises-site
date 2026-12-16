@@ -141,6 +141,31 @@ section[id] { scroll-margin-top: 100px; }
 .lens-ring { position:absolute; inset:0; border:1px solid rgba(232,195,122,.35); border-radius:50%; }
 .lens-mark { position:absolute; inset:44px; border-radius:50%; background:var(--lens-accent); }
 
+/* Baki — COD reconciliation product card */
+.product-baki { grid-column:1/-1; display:grid; grid-template-columns:1.05fr .95fr; gap:36px; align-items:center; min-height:0; padding:34px 36px; background:linear-gradient(150deg, #2c1317, #150c0d 62%); color:#f4f0e6; border-color:rgba(23,20,15,.4); }
+.product-baki::after { content:""; position:absolute; right:-6%; top:-38%; width:460px; height:460px; border-radius:50%; background:radial-gradient(circle, rgba(201,64,79,.38), transparent 65%); pointer-events:none; }
+.product-baki-copy, .product-baki-visual { position:relative; z-index:1; }
+.product-baki-copy { display:flex; flex-direction:column; align-self:stretch; }
+.product-baki .product-kicker { color:#f0c98a; }
+.product-baki h3 { margin:26px 0 14px; max-width:15ch; color:#f8f3ea; }
+.product-baki p { color:rgba(244,240,230,.7); max-width:52ch; }
+.product-baki .product-list { color:rgba(244,240,230,.78); }
+.product-baki .product-list li::before { background:#e06b54; }
+.product-baki .product-url { color:rgba(244,240,230,.7); }
+.product-baki-visual { border:1px solid rgba(244,240,230,.14); background:rgba(16,9,10,.62); border-radius:14px; padding:18px 18px 16px; font-family:var(--mono); font-size:.64rem; color:rgba(244,240,230,.66); box-shadow:0 24px 50px -30px rgba(0,0,0,.8); }
+.bk-batch { display:flex; justify-content:space-between; gap:10px; padding-bottom:10px; margin-bottom:6px; border-bottom:1px solid rgba(244,240,230,.14); color:#f8f3ea; font-size:.66rem; }
+.bk-row { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr) auto; gap:10px; align-items:baseline; padding:8px 0; border-bottom:1px dashed rgba(244,240,230,.1); }
+.bk-row > span:last-child { text-align:right; white-space:nowrap; }
+.bk-label { font-family:var(--sans); font-size:.72rem; font-weight:600; color:rgba(244,240,230,.86); }
+.bk-mid { font-size:.6rem; color:rgba(244,240,230,.48); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bk-neg { color:#f3a091; }
+.bk-ok { color:#9ed3b4; }
+.bk-foot { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+.bk-chip { border:1px solid rgba(244,240,230,.2); border-radius:999px; padding:3px 8px; font-size:.54rem; letter-spacing:.04em; color:rgba(244,240,230,.7); }
+.bk-chip-neg { border-color:rgba(241,154,138,.42); color:#f6b7a9; }
+@media (max-width: 980px) { .product-baki { grid-template-columns:1fr; gap:24px; padding:28px; } }
+@media (max-width: 560px) { .bk-row { grid-template-columns:1fr auto; } .bk-mid { display:none; } }
+
 /* What you get */
 .outcome-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
 .outcome-card { padding:24px; border:1px solid var(--line); border-radius:14px; background:rgba(255,255,255,.24); }
