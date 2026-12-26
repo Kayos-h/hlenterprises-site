@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Khata Sathi logo">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5b54f0"/>
+      <stop offset="0.55" stop-color="#4f46e5"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.2" cy="0.14" r="0.8">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.25"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shade" x1="0" y1="0.6" x2="0" y2="1">
+      <stop offset="0" stop-color="#140f2e" stop-opacity="0"/>
+      <stop offset="1" stop-color="#140f2e" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="pages" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdf8"/>
+      <stop offset="1" stop-color="#ece5d5"/>
+    </linearGradient>
+    <linearGradient id="coin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4ade80"/>
+      <stop offset="1" stop-color="#0e9f6e"/>
+    </linearGradient>
+    <filter id="bookShadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#120c2e" flood-opacity="0.38"/>
+    </filter>
+    <filter id="coinShadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#043b2b" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="116" fill="url(#tile)"/>
+  <rect width="512" height="512" rx="116" fill="url(#glow)"/>
+  <rect width="512" height="512" rx="116" fill="url(#shade)"/>
+
+  <!-- sparkles: the smart companion -->
+  <path d="M118 88 Q126 108 146 116 Q126 124 118 144 Q110 124 90 116 Q110 108 118 88 Z" fill="#fbbf24"/>
+  <path d="M154 64 Q157 71 164 74 Q157 77 154 84 Q151 77 144 74 Q151 71 154 64 Z" fill="#fcd34d" opacity="0.9"/>
+
+  <!-- open khata -->
+  <g filter="url(#bookShadow)">
+    <path d="M256 182 C226 164 188 156 152 156 Q128 156 128 180 L128 322 Q128 346 152 346 C188 346 226 354 256 372 Z" fill="url(#pages)"/>
+    <path d="M256 182 C286 164 324 156 360 156 Q384 156 384 180 L384 322 Q384 346 360 346 C324 346 286 354 256 372 Z" fill="url(#pages)"/>
+    <g stroke="#4f46e5" stroke-opacity="0.3" stroke-width="10" stroke-linecap="round">
+      <path d="M240 218 L150 202"/>
+      <path d="M240 254 L150 238"/>
+      <path d="M240 290 L150 274"/>
+      <path d="M272 218 L362 202"/>
+      <path d="M272 254 L362 238"/>
+      <path d="M272 290 L362 274"/>
+    </g>
+    <path d="M256 198 L256 360" stroke="#ddd5c3" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- money coin -->
+  <circle cx="388" cy="370" r="59" fill="url(#coin)" stroke="#fdfbf4" stroke-width="8" filter="url(#coinShadow)"/>
+  <path d="M361 372 L382 392 L419 351" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

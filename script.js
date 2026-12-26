@@ -119,4 +119,17 @@
   );
 
   elements.forEach((element) => observer.observe(element));
+
+  /* ------------------------------------------------------------------ products */
+  document.querySelectorAll('[data-products]').forEach((list) => {
+    const items = Array.from(list.querySelectorAll('details'));
+    items.forEach((item) => {
+      item.addEventListener('toggle', () => {
+        if (!item.open) return;
+        items.forEach((other) => {
+          if (other !== item && other.open) other.open = false;
+        });
+      });
+    });
+  });
 })();
