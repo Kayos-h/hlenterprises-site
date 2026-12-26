@@ -373,20 +373,20 @@
     var cards = Object.keys(meta.rate_cards).map(function (name) {
       var rc = meta.rate_cards[name];
       return '<div class="card method">' +
-        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px">' + courierMark(name) +
-        '<span class="card-note" style="font-size:9px">' + esc(rc.settlement_note || "") + '</span></div>' +
-        '<div style="display:flex;flex-direction:column;gap:5px;font-size:11.2px">' +
-          '<div style="display:flex;justify-content:space-between;gap:10px"><span class="muted">Delivery, valley</span><span class="mono">' + rs(rc.delivery_fee.valley) + '</span></div>' +
-          '<div style="display:flex;justify-content:space-between;gap:10px"><span class="muted">Delivery, outside</span><span class="mono">' + rs(rc.delivery_fee.outside) + '</span></div>' +
-          '<div style="display:flex;justify-content:space-between;gap:10px"><span class="muted">COD fee</span><span class="mono">' + rateTxt(rc.cod_rate) + ' · min ' + rs(rc.cod_min) + '</span></div>' +
-          '<div style="display:flex;justify-content:space-between;gap:10px"><span class="muted">Return handling</span><span class="mono">' + rs(rc.return_fee) + '</span></div>' +
+        '<div class="rate-head">' + courierMark(name) +
+        '<span class="card-note">' + esc(rc.settlement_note || "") + '</span></div>' +
+        '<div class="rate-rows">' +
+          '<div class="rate-row"><span class="muted">Delivery, valley</span><span class="mono">' + rs(rc.delivery_fee.valley) + '</span></div>' +
+          '<div class="rate-row"><span class="muted">Delivery, outside</span><span class="mono">' + rs(rc.delivery_fee.outside) + '</span></div>' +
+          '<div class="rate-row"><span class="muted">COD fee</span><span class="mono">' + rateTxt(rc.cod_rate) + ' · min ' + rs(rc.cod_min) + '</span></div>' +
+          '<div class="rate-row"><span class="muted">Return handling</span><span class="mono">' + rs(rc.return_fee) + '</span></div>' +
         '</div>' +
       '</div>';
     }).join("");
     return '<section class="card">' +
       '<div class="card-head"><h3 class="card-title">Rate cards</h3><span class="card-note">Sample contract terms</span></div>' +
-      '<p class="method-formula" style="margin-bottom:12px">Expected net = COD \u2212 delivery fee (zone) \u2212 COD fee (rate \u00d7 COD, floor) \u2212 return fee (if RTO)</p>' +
-      '<div class="method-grid" style="grid-template-columns:repeat(3,1fr)">' + cards + '</div>' +
+      '<p class="method-formula rate-formula">Expected net = COD \u2212 delivery fee (zone) \u2212 COD fee (rate \u00d7 COD, floor) \u2212 return fee (if RTO)</p>' +
+      '<div class="rate-grid">' + cards + '</div>' +
     '</section>';
   }
 
@@ -489,10 +489,10 @@
       '<td><span class="wb mono">' + esc(r.waybill) + '</span><span class="cell-sub">' + (r.status === "returned" ? "Returned" : "Delivered") + ' · ' + r.attempts + ' attempt' + (r.attempts > 1 ? "s" : "") + '</span></td>' +
       '<td><strong>' + esc(r.customer) + '</strong><span class="cell-sub">' + esc(r.order_id) + ' · ' + esc(r.city) + '</span></td>' +
       '<td>' + courierMark(r.courier) + '</td>' +
-      '<td class="mono" style="font-size:10.8px;white-space:nowrap">' + fmtDate(evDate) + '</td>' +
+      '<td class="mono nowrap">' + fmtDate(evDate) + '</td>' +
       '<td class="num mono">' + rs(r.expected.payable) + '</td>' +
-      '<td class="num mono" style="color:var(--muted)">' + obsPayable + '</td>' +
-      '<td class="num mono ' + varCls + '" style="font-weight:600">' + (r.variance === 0 ? "—" : signed(r.variance)) + '</td>' +
+      '<td class="num mono muted-cell">' + obsPayable + '</td>' +
+      '<td class="num mono strong-cell ' + varCls + '">' + (r.variance === 0 ? "—" : signed(r.variance)) + '</td>' +
       '<td><span class="pill pill-' + tone + '">' + esc(r.reason.label) + '</span></td>' +
     '</tr>';
   }
@@ -514,7 +514,7 @@
     }
 
     host.innerHTML = [
-      '<div class="card" style="padding-top:12px">',
+      '<div class="card card--table">',
       '  <div class="table-wrap">',
       '    <table class="data-table variance-table">',
       '      <thead><tr><th>Waybill</th><th>Customer &amp; order</th><th>Courier</th><th>Event date</th><th class="num">Expected</th><th class="num">Statement</th><th class="num">Variance</th><th>Reason</th></tr></thead>',
@@ -690,9 +690,9 @@
       .sort(function (a, c) { return a.variance - c.variance; });
 
     var creditLines = hasCredit ? b.credits.map(function (c) {
-      return '<div class="credit-line"><span class="mono">' + esc(c.credit_id) + '</span><span>' + fmtDate(c.credit_date) + '</span><span>' + esc(c.bank) + '</span><span class="mono" style="margin-left:auto">' + rs(c.amount) + '</span>' +
+      return '<div class="credit-line"><span class="mono">' + esc(c.credit_id) + '</span><span>' + fmtDate(c.credit_date) + '</span><span>' + esc(c.bank) + '</span><span class="mono credit-amt">' + rs(c.amount) + '</span>' +
         (c.mode === "lump_sum" ? '<span class="pill pill-info">lump-sum allocation</span>' : "") + '</div>' +
-        '<p class="mini-note" style="margin-top:0">Narration: ' + esc(c.narration) + '</p>';
+        '<p class="mini-note mini-note--tight">Narration: ' + esc(c.narration) + '</p>';
     }).join("") : '<p class="small muted">No bank credit received.</p>';
 
     var flags = b.flags.length
@@ -705,8 +705,8 @@
       return '<tr class="clickable" data-waybill="' + esc(r.waybill) + '" tabindex="0" role="button" aria-label="Open consignment ' + esc(r.waybill) + '">' +
         '<td><span class="wb mono">' + esc(r.waybill) + '</span><span class="cell-sub">' + esc(r.customer) + ' · ' + esc(r.city) + '</span></td>' +
         '<td class="num mono">' + rs(r.expected.payable) + '</td>' +
-        '<td class="num mono" style="color:var(--muted)">' + (r.observed.lines === 0 ? "—" : rs(r.observed.payable)) + '</td>' +
-        '<td class="num mono ' + varCls + '" style="font-weight:600">' + (r.variance === 0 ? "—" : signed(r.variance)) + '</td>' +
+        '<td class="num mono muted-cell">' + (r.observed.lines === 0 ? "—" : rs(r.observed.payable)) + '</td>' +
+        '<td class="num mono strong-cell ' + varCls + '">' + (r.variance === 0 ? "—" : signed(r.variance)) + '</td>' +
         '<td><span class="pill pill-' + tone + '">' + esc(r.reason.label) + '</span></td>' +
       '</tr>';
     }).join("");
@@ -737,7 +737,7 @@
       closeX(),
       '<div class="drawer-inner">',
       '  <p class="drawer-eyebrow">' + courierMark(b.courier, true) + ' <span>Batch · ' + (b.period_start ? fmtDate(b.period_start) + ' – ' + fmtDate(b.period_end) : "") + '</span></p>',
-      '  <h2 class="drawer-title mono" style="font-size:1.15rem;letter-spacing:-.02em">' + esc(b.batch_id) + '</h2>',
+      '  <h2 class="drawer-title drawer-title--mono mono">' + esc(b.batch_id) + '</h2>',
       '  <div class="drawer-badges">',
       '    <span class="pill pill-' + st.tone + '">' + esc(st.label) + '</span>',
       '    <span class="pill pill-neutral">Statement ' + fmtDate(b.statement_date) + '</span>',
@@ -897,10 +897,10 @@
       return '<tr class="clickable" data-batch-open="' + esc(b.batch_id) + '" tabindex="0" role="button" aria-label="Open batch ' + esc(b.batch_id) + '">' +
         '<td><span class="wb mono">' + esc(b.batch_id) + '</span><span class="cell-sub">' + num(b.lines_count) + ' lines · ' + num(b.consignment_count) + ' consignments</span></td>' +
         '<td>' + courierMark(b.courier) + '</td>' +
-        '<td class="mono" style="font-size:10.8px;white-space:nowrap">' + fmtDate(b.statement_date) + '</td>' +
+        '<td class="mono nowrap">' + fmtDate(b.statement_date) + '</td>' +
         '<td class="num mono">' + rs(b.statement_total) + '</td>' +
         '<td class="num mono">' + (hasCredit ? rs(b.credited_total) : "—") + '</td>' +
-        '<td class="num mono ' + gapCls + '" style="font-weight:600">' + (hasCredit && Math.abs(b.variance) > 1 ? signed(b.variance) : "—") + '</td>' +
+        '<td class="num mono strong-cell ' + gapCls + '">' + (hasCredit && Math.abs(b.variance) > 1 ? signed(b.variance) : "—") + '</td>' +
         '<td><span class="pill pill-' + st.tone + '">' + esc(st.label) + '</span></td>' +
       '</tr>';
     }
@@ -937,7 +937,7 @@
       '  <div><span>Awaiting credit</span><b>' + (awaiting.length ? rs(pendingAmt) : "—") + '</b><em>' + awaiting.length + ' statement' + (awaiting.length === 1 ? "" : "s") + '</em></div>',
       '</div>',
       lumpHtml,
-      '<div class="card" style="padding-top:12px">',
+      '<div class="card card--table">',
       '  <div class="table-wrap"><table class="data-table batch-table">',
       '    <thead><tr><th>Batch</th><th>Courier</th><th>Statement date</th><th class="num">Statement total</th><th class="num">Bank credited</th><th class="num">Gap</th><th>Status</th></tr></thead>',
       '    <tbody>' + rows + moreRow + '</tbody>',
@@ -1101,7 +1101,7 @@
       drift ? featuredDriftHtml(drift) : "",
       others.length ? '<div class="insight-grid">' + others.map(insightCardHtml).join("") + '</div>' : "",
       agingHtml(),
-      '<div class="view-head" style="margin-top:20px"><div><h2 class="view-title" style="font-size:1.15rem">Methodology</h2></div></div>',
+      '<div class="view-head view-head--sub"><div><h2 class="view-title view-title--sm">Methodology</h2></div></div>',
       methodHtml()
     ].join("\n");
   }

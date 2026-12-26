@@ -359,3 +359,29 @@ section[id] { scroll-margin-top: 100px; }
   .flow, .motion-node, .lens-ring, .lens-mark, .hero::before { animation: none !important; }
   .motion-ready [data-reveal] { opacity: 1; translate: none; }
 }
+
+
+/* Nepglish Editor + More from us product cards (added D42) */
+.text-inline { color: var(--terracotta); font-weight: 700; border-bottom: 1px solid rgba(185,73,42,.35); }
+.product-nepglish { background: linear-gradient(155deg, #f8f3e8, #fffdf8 70%); border-color: #e2dccb; }
+.product-nepglish::after { content:""; position:absolute; right:-70px; top:-90px; width:280px; height:280px; border-radius:50%; background:radial-gradient(circle, rgba(217,79,39,.16), transparent 68%); pointer-events:none; }
+.product-nepglish > * { position: relative; z-index: 1; }
+.product-nepglish .product-kicker { color: #b83e1c; }
+.product-nepglish h3 em { font-family: "Noto Serif Devanagari", var(--serif); font-style: normal; color: #b83e1c; font-size: .88em; }
+.product-nepglish .product-url { color: #b83e1c; }
+.product-nepglish .product-list li::before { background: #d94f27; }
+.ng-visual { margin-top: 18px; padding: 12px 13px; border: 1px solid #e4dece; border-radius: 12px; background: #fffdf8; display: grid; gap: 6px; }
+.ng-line { display: flex; gap: 8px; align-items: baseline; }
+.ng-line span { flex: 0 0 48px; font-family: var(--mono); font-size: .5rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); opacity: .8; }
+.ng-line b { font-family: var(--mono); font-weight: 500; font-size: .68rem; color: #2e2b22; overflow-wrap: anywhere; }
+.ng-line.ng-deva b { font-family: "Noto Sans Devanagari", var(--sans); font-weight: 600; font-size: .84rem; color: #17150f; }
+.ng-line.ng-en b { font-weight: 700; font-size: .74rem; }
+.product-more { background: linear-gradient(155deg, #131a2a, #0a0e17 66%); color: #f4f6f8; border-color: rgba(23,20,15,.4); }
+.product-more::after { content:""; position:absolute; right:-70px; top:-90px; width:320px; height:320px; border-radius:50%; background:radial-gradient(circle, rgba(46,75,255,.42), transparent 66%); pointer-events:none; }
+.product-more > * { position: relative; z-index: 1; }
+.product-more .product-kicker { color: #c9f26b; }
+.product-more h3 { color: #f7f9fb; }
+.product-more p { color: rgba(244,246,248,.68); }
+.product-more .product-list { color: rgba(244,246,248,.76); }
+.product-more .product-list li::before { background: #c9f26b; }
+.product-more .product-url { color: rgba(244,246,248,.72); }
